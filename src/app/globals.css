@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0706;
+  --color-ember: #150b09;
+  --color-maroon: #2a0e0a;
+  --color-oxblood: #4a1510;
+  --color-saffron: #f26a1b;
+  --color-saffron-deep: #c7500f;
+  --color-gold: #c9a45c;
+  --color-gold-soft: #e6cf9c;
+  --color-ivory: #faf6ef;
+  --color-parchment: #efe7d8;
+  --color-clay: #6d5a4c;
+  --font-display: var(--font-deva), "Tiro Devanagari Hindi", Georgia, serif;
+  --font-sans: var(--font-inter), var(--font-deva-sans), system-ui, sans-serif;
+}
+
+html { background: var(--color-ink); scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { font-family: var(--font-sans); color: var(--color-ivory); background: var(--color-ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: var(--color-saffron); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; }
+
+.font-display { font-family: var(--font-display); }
+/* Solid, restrained colour — no gradient text. Names kept so existing markup stays valid. */
+.text-gradient-fire { color: var(--color-saffron); }
+.text-gradient-gold { color: var(--color-gold-soft); }
+.text-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(250,246,239,.75); }
+.text-stroke { color: transparent; -webkit-text-stroke: 1px rgba(250,246,239,.18); }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 70s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+/* retired effects (kept as no-ops so nothing breaks) */
+.spin-slow, .spin-slower, .glow-pulse { animation: none; }
+.btn-shine::before, .grain::after { content: none; }
+
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+.hairline { border-color: rgba(250,246,239,.12); }
+.hairline-light { border-color: rgba(11,7,6,.12); }
+
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none !important; } }
+@media print { nav, header, footer, .no-print { display: none !important; } body { background: #fff; color: #000; } }
+
+/* Devanagari must not be letter-spaced — it breaks conjuncts and matras. */
+html:lang(hi) [class*="tracking-"]:not(.keep-tracking),
+html:lang(mr) [class*="tracking-"]:not(.keep-tracking) { letter-spacing: 0 !important; }
+html:lang(hi) .uppercase:not(.keep-tracking), html:lang(mr) .uppercase:not(.keep-tracking) { text-transform: none; }
+
+h1, h2, h3 { text-wrap: balance; }
+
+@keyframes spin-badge { to { transform: rotate(360deg); } }
+.spin-badge { animation: spin-badge 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-badge { animation: none; } }
+@media (pointer: fine) { a, button { cursor: pointer; } }
+
+@keyframes namebar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@keyframes preload-ring { to { stroke-dashoffset: 0; } }
