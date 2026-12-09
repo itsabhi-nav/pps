@@ -4,7 +4,7 @@ Trilingual (हिन्दी / English / मराठी) site. Run: `npm inst
 
 ## Site URL
 
-Set `SITE_URL` to the full public origin (for example, `https://example.com`) in your hosting provider's environment settings **before running the production build**. Use the same variable in `.env.local` for local configuration; see `.env.example`. Do not include a path or a trailing query string. The URL is used for social sharing, canonical links, the sitemap, robots.txt and the About page. Local development defaults to `http://localhost:3000`. Rebuild after changing the URL because pages and metadata are generated at build time.
+Netlify builds automatically use the site's primary URL, including its custom domain once configured. To override it, set `SITE_URL` to the full public origin (for example, `https://example.com`) in your hosting provider's environment settings before building. Other hosting providers must set `SITE_URL`. You can also set it in `.env.local` for local configuration; see `.env.example`. Do not include a path or query string. The URL is used for social sharing, canonical links, the sitemap, robots.txt and the About page. Local development defaults to `http://localhost:3000`. Rebuild after changing the URL or Netlify's primary domain because pages and metadata are generated at build time.
 
 ## Where things live
 - `src/i18n/hi.ts` — **master copy** (every string). `en.ts` is the English translation, `mr.ts` a Marathi draft (missing keys fall back to English). Edit a string once → it changes everywhere.

@@ -1,9 +1,10 @@
 import "server-only";
 
-const configuredUrl = process.env.SITE_URL?.trim();
+// Netlify supplies URL at build time, including the primary custom domain when configured.
+const configuredUrl = process.env.SITE_URL?.trim() || (process.env.NETLIFY === "true" ? process.env.URL?.trim() : undefined);
 
 if (!configuredUrl && process.env.NODE_ENV === "production") {
-  throw new Error("SITE_URL is required in production. Set it to the public site URL before building.");
+  throw new Error("Set SITE_URL to the public site URL before building, or use Netlify's automatic URL.");
 }
 
 let url: URL;
