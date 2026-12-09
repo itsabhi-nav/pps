@@ -1,6 +1,6 @@
 # PrajaShakti Party Samdarshi — Website (Next.js)
 
-Trilingual (हिन्दी / English / मराठी) site. Run: `npm install && npm run dev` → http://localhost:3000 (redirects to /hi).
+Trilingual (हिन्दी / English / मराठी) site. Run: `npm install && npm run dev` → http://localhost:3000 (redirects to /en).
 
 ## Site URL
 
