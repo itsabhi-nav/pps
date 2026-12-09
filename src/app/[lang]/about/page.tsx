@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -5,10 +6,11 @@ import Mandala from "@/components/Mandala";
 import { Eyebrow } from "@/components/ui";
 import { load } from "@/lib/page";
 import { site } from "@/lib/site";
+import { siteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.about.title, description: d.about.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/about", d.about.title, d.about.lead);
 }
 
 export default async function About({ params }: { params: Promise<{ lang: string }> }) {
@@ -16,7 +18,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
   const a = d.about;
   const rows: [string, string][] = [
     [a.info.name, d.brand.name], [a.info.short, d.brand.short], [a.info.tagline, d.brand.tagline],
-    [a.info.reg, site.registrationNo], [a.info.site, "ppsbharat.com"], [a.info.hq, d.contact.officeAddr.hq],
+    [a.info.reg, site.registrationNo], [a.info.site, new URL(siteUrl).host], [a.info.hq, d.contact.officeAddr.hq],
   ];
   return (
     <>

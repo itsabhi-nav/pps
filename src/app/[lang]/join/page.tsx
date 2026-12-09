@@ -1,10 +1,11 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import JoinForm from "@/components/JoinForm";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.join.title, description: d.join.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/join", d.join.title, d.join.lead);
 }
 
 export default async function Join({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ type?: string }> }) {

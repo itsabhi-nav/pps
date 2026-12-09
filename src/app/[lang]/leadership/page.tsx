@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.leadership.title, description: d.leadership.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/leadership", d.leadership.title, d.leadership.lead);
 }
 
 const photos = ["/people/ramkumar.png", "/people/sadanand.png"];

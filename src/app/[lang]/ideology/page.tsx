@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Mandala from "@/components/Mandala";
@@ -5,8 +6,8 @@ import { Eyebrow } from "@/components/ui";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.ideology.title, description: d.ideology.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/ideology", d.ideology.title, d.ideology.lead);
 }
 
 export default async function Ideology({ params }: { params: Promise<{ lang: string }> }) {

@@ -1,10 +1,11 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import AgendaList from "@/components/AgendaList";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.agendaPage.title, description: d.agendaPage.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/agenda", d.agendaPage.title, d.agendaPage.lead);
 }
 
 export default async function Agenda({ params }: { params: Promise<{ lang: string }> }) {

@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { Eyebrow } from "@/components/ui";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.organisation.title, description: d.organisation.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/organisation", d.organisation.title, d.organisation.lead);
 }
 
 export default async function Organisation({ params }: { params: Promise<{ lang: string }> }) {

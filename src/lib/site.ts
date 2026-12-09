@@ -1,7 +1,6 @@
 // Non-translatable facts. Source of truth: PPS_files/PPS Website Questionnaire.docx
 // Items marked REF come from the old site (reference only) and need client confirmation.
 export const site = {
-  domain: "https://ppsbharat.com",
   phone: "+919969009213",
   phoneDisplay: "+91 99690 09213",
   email: "samdarshiprajashaktiparty@gmail.com",

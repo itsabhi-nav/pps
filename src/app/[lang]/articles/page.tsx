@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Newsletter from "@/components/Newsletter";
 import Mandala from "@/components/Mandala";
@@ -6,8 +7,8 @@ import { load } from "@/lib/page";
 import { posts } from "@/lib/posts";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.articles.title, description: d.articles.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/articles", d.articles.title, d.articles.lead);
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

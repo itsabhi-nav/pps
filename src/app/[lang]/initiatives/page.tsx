@@ -1,10 +1,11 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import InitiativeTabs from "@/components/InitiativeTabs";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.initiatives.title, description: d.initiatives.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/initiatives", d.initiatives.title, d.initiatives.lead);
 }
 
 export default async function Initiatives({ params }: { params: Promise<{ lang: string }> }) {

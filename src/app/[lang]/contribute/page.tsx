@@ -1,10 +1,11 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import Contribute from "@/components/Contribute";
 import { load } from "@/lib/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.contribute.title, description: d.contribute.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/contribute", d.contribute.title, d.contribute.lead);
 }
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { d } = await load(params);

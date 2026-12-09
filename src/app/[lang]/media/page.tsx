@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import MediaTabs from "@/components/MediaTabs";
 import { load } from "@/lib/page";
 import { site } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.media.title, description: d.media.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/media", d.media.title, d.media.lead);
 }
 
 const images = [

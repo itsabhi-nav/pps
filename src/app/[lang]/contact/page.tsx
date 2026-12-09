@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
@@ -5,8 +6,8 @@ import { load } from "@/lib/page";
 import { site, offices } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  const { d } = await load(params);
-  return { title: d.contact.title, description: d.contact.lead };
+  const { lang, d } = await load(params);
+  return pageMetadata(lang, "/contact", d.contact.title, d.contact.lead);
 }
 
 export default async function Contact({ params }: { params: Promise<{ lang: string }> }) {

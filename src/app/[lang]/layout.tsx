@@ -3,7 +3,9 @@ import { Tiro_Devanagari_Hindi, Inter, Noto_Sans_Devanagari } from "next/font/go
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDict } from "@/i18n";
-import { isLang, langs, site } from "@/lib/site";
+import { isLang, langs } from "@/lib/site";
+import { siteUrl } from "@/lib/site-url";
+import { pageMetadata } from "@/lib/metadata";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -27,11 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) return {};
   const d = getDict(lang);
   return {
-    metadataBase: new URL(site.domain),
+    ...pageMetadata(lang, "", d.meta.title, d.meta.description),
+    metadataBase: new URL(siteUrl),
     title: { default: d.meta.title, template: `%s | ${d.brand.name}` },
-    description: d.meta.description,
-    alternates: { languages: Object.fromEntries(langs.map((l) => [l, `/${l}`])) },
-    openGraph: { title: d.meta.title, description: d.meta.description, type: "website", images: ["/brand/seal.png"] },
     icons: { icon: "/brand/seal.png" },
   };
 }
