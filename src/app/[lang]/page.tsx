@@ -151,7 +151,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <div><h3 className="font-display text-2xl text-ivory md:text-3xl">{h.symbols.torchTitle}</h3><p className="mt-3 max-w-md leading-relaxed text-ivory/60">{h.symbols.torchText}</p></div>
             </Reveal>
             <Reveal delay={0.08} className="flex flex-col items-center gap-7 rounded-md border border-ivory/10 bg-ember p-8 text-center md:items-start md:rounded-none md:border-0 md:bg-transparent md:py-12 md:pl-14 md:text-left">
-              <div className="grid h-40 w-40 place-items-center rounded-full bg-ivory"><Image src="/brand/symbol-fruit-basket.png" alt="" width={140} height={110} className="w-[78%]" /></div>
+              <div className="grid h-40 w-40 place-items-center rounded-full bg-ivory"><Image src="/brand/symbol-fruit-basket.png" alt="" width={140} height={110} loading="eager" className="w-[78%]" /></div>
               <div><h3 className="font-display text-2xl text-ivory md:text-3xl">{h.symbols.basketTitle}</h3><p className="mt-3 max-w-md leading-relaxed text-ivory/60">{h.symbols.basketText}</p></div>
             </Reveal>
           </div>
