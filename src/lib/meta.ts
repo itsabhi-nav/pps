@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { langs, site, type Lang } from "./site";
+import { langs, type Lang } from "./site";
 
 const og = { hi: "hi_IN", en: "en_IN", mr: "mr_IN" } as const;
 export const OG_IMAGE = "/brand/og.jpg"; // 1200x630, used when a page has no photo of its own
@@ -14,7 +14,7 @@ export function pageMeta(lang: Lang, o: { title: string; description: string; pa
   return {
     title: o.absolute ? { absolute: o.title } : o.title,
     description: o.description,
-    alternates: { canonical: url, languages: { ...Object.fromEntries(langs.map((l) => [l, `/${l}${path}`])), "x-default": `/hi${path}` } },
+    alternates: { canonical: url, languages: { ...Object.fromEntries(langs.map((l) => [l, `/${l}${path}`])), "x-default": `/en${path}` } },
     openGraph: {
       type: o.type ?? "website", url, siteName: o.brand, title: full, description: o.description, locale: og[lang],
       alternateLocale: langs.filter((l) => l !== lang).map((l) => og[l]), images: [img],
@@ -23,4 +23,3 @@ export function pageMeta(lang: Lang, o: { title: string; description: string; pa
     twitter: { card: "summary_large_image", title: full, description: o.description, images: [img.url] },
   };
 }
-export const siteDomain = site.domain;
