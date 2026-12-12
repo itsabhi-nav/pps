@@ -2,10 +2,13 @@
 // Items marked REF come from the old site (reference only) and need client confirmation.
 export const site = {
   phone: "+919969009213",
+  // Floating WhatsApp button (country code + number, no +)
+  chatNumber: "919769464875",
   phoneDisplay: "+91 99690 09213",
   email: "samdarshiprajashaktiparty@gmail.com",
   registrationNo: "56/41/2012/pps-1, dt. 14-01-2013",
-  fees: { general: 50, active: 500 },
+  member: { fee: 50 },
+  donation: { presets: [100, 200, 500, 1000, 1500, 2000], min: 10 },
   // Pending: client to provide. Empty values hide the matching UI.
   social: { instagram: "", facebook: "", youtube: "", x: "", whatsapp: "https://wa.me/919969009213" },
   // Aditya reel. Swap `src` for the Instagram embed/reel when available.
@@ -27,7 +30,6 @@ export const langLabels: Record<Lang, string> = { hi: "हिन्दी", en: 
 export const isLang = (x: string): x is Lang => (langs as readonly string[]).includes(x);
 
 export const routes = [
-  "about", "ideology", "agenda", "leadership", "organisation", "initiatives",
-  "news", "articles", "media", "join", "contribute", "contact",
+  "about", "ideology", "agenda", "views", "media", "join", "contact",
 ] as const;
 export type Route = (typeof routes)[number];

@@ -1,9 +1,7 @@
-"use client";
-import { motion, type HTMLMotionProps } from "framer-motion";
-
-export default function Reveal({ delay = 0, y = 18, className, children, ...rest }: { delay?: number; y?: number } & HTMLMotionProps<"div">) {
-  return (
-    <motion.div initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }} className={className} {...rest}>{children}</motion.div>
-  );
+// Scroll-reveal with no JavaScript: a CSS scroll-driven animation (see .reveal in globals.css). Browsers
+// without support (older Firefox) simply show the content immediately. `delay` is accepted for the existing
+// call sites but not needed, the stagger comes from each block entering the viewport in turn.
+export default function Reveal({ y = 18, className = "", children, delay: _delay, ...rest }: { delay?: number; y?: number } & React.HTMLAttributes<HTMLDivElement>) {
+  void _delay;
+  return <div {...rest} className={`reveal ${className}`} style={{ ...rest.style, ["--y" as string]: `${y}px` }}>{children}</div>;
 }

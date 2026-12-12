@@ -8,12 +8,24 @@ import Reveal from "@/components/Reveal";
 import AdityaPlayer from "@/components/AdityaPlayer";
 import AgendaScroller from "@/components/AgendaScroller";
 import ParallaxImage from "@/components/ParallaxImage";
+import HomeGallery from "@/components/HomeGallery";
+import { images } from "@/lib/gallery";
 import PledgeList from "@/components/PledgeList";
 import NameMeaning from "@/components/NameMeaning";
+import IdolMarquee from "@/components/IdolMarquee";
 import VelocityMarquee from "@/components/VelocityMarquee";
-import CircularText from "@/components/CircularText";
+import HomeJoin from "@/components/HomeJoin";
 import FireCanvas from "@/components/FireCanvas";
 import { ButtonLink, Eyebrow } from "@/components/ui";
+import { pageMeta } from "@/lib/meta";
+import type { Lang } from "@/lib/site";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const d = getDict(lang as Lang);
+  return pageMeta(lang as Lang, { title: d.meta.title, description: d.meta.description, brand: d.brand.name, absolute: true });
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -35,6 +47,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
+      {/* IDOLS — running portraits */}
+      <section className="overflow-hidden bg-maroon py-12 md:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+          <Reveal><Eyebrow light>{h.idolsLabel}</Eyebrow></Reveal>
+          <Reveal delay={0.06}><h2 className="font-display max-w-3xl text-[clamp(2rem,4.6vw,3.8rem)] leading-[1.2] text-ivory">{d.ideology.idolsTitle}</h2></Reveal>
+        </div>
+        <IdolMarquee names={h.idols} />
+      </section>
+
       {/* GROUND — temple aarti, party rally */}
       <section className="relative isolate overflow-hidden bg-ink">
         <div className="absolute inset-0 -z-10"><ParallaxImage src="/photos/aarti.jpg" sizes="100vw" className="h-full w-full" /></div>
@@ -47,7 +68,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <Reveal delay={0.12}><p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/75">{h.ground.text}</p></Reveal>
             <Reveal delay={0.18} className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href={L("join")}>{d.cta.join}</ButtonLink>
-              <ButtonLink href={L("contribute")} variant="ghost">{d.cta.donate}</ButtonLink>
+              <ButtonLink href={L("join") + "?plan=donate"} variant="ghost">{d.cta.donate}</ButtonLink>
             </Reveal>
           </div>
           <Reveal delay={0.2} className="hidden justify-self-end lg:col-span-4 lg:block">
@@ -70,14 +91,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             )}
           </div>
           <Reveal className="relative order-1 lg:order-2 lg:col-span-6" y={30}>
-            <CircularText text={h.aditya.eyebrow} className="absolute -top-6 right-[6%] z-10 hidden h-32 w-32 text-gold md:block lg:right-[14%]" />
             <AdityaPlayer src={site.aditya.video} poster={site.aditya.poster} labels={{ watch: h.aditya.watch, unmute: h.aditya.unmute, mute: h.aditya.mute }} />
           </Reveal>
         </div>
       </section>
 
       {/* AGENDA — pinned horizontal scroll */}
-      <AgendaScroller items={d.agenda} eyebrow={h.agenda.eyebrow} title={h.agenda.title} sub={h.agenda.sub} hint={h.agenda.hint} all={h.agenda.all} href={L("agenda")} />
+      <AgendaScroller items={d.agenda} eyebrow={h.agenda.eyebrow} title={h.agenda.title} sub={h.agenda.sub} hint={h.agenda.hint} watch={h.agenda.watch} watchSound={h.agenda.watchSound} close={h.agenda.close} point={h.agenda.point} all={h.agenda.all} href={L("agenda")} />
 
       {/* PLEDGES */}
       <section className="bg-ivory text-ink">
@@ -88,21 +108,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      {/* ON THE GROUND */}
+      {/* GALLERY */}
       <section className="bg-ink">
-        <div className="mx-auto max-w-[1400px] px-5 py-14 md:px-8 md:py-32">
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <div className="max-w-2xl">
-              <Reveal><p className="text-lg text-ivory/60">{h.ground.text}</p></Reveal>
-            </div>
-            <Reveal><ButtonLink href={L("media")} variant="ghost">{h.ground.all}</ButtonLink></Reveal>
-          </div>
-          <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:mt-14 md:grid md:grid-cols-12 md:grid-rows-2 md:overflow-visible md:px-0 md:pb-0">
-            <ParallaxImage src="/gallery/prog_e.jpg" sizes="(min-width:768px) 66vw, 100vw" cursor="◐" className="aspect-[4/5] w-[82vw] shrink-0 snap-center md:col-span-8 md:row-span-2 md:aspect-auto md:min-h-[560px] md:w-auto" />
-            <ParallaxImage src="/gallery/prog_A.jpg" sizes="(min-width:768px) 33vw, 100vw" delay={0.12} className="aspect-[4/5] w-[82vw] shrink-0 snap-center md:col-span-4 md:aspect-[16/10] md:w-auto" />
-            <ParallaxImage src="/gallery/jai-jawan-kisan.png" sizes="(min-width:768px) 33vw, 100vw" delay={0.24} className="aspect-[4/5] w-[82vw] shrink-0 snap-center md:col-span-4 md:aspect-[16/10] md:w-auto" />
-          </div>
-        </div>
+        <HomeGallery all={images} featured={[3, 1, 0, 2]} href={L("media") + "#gallery"} labels={h.gallery} />
       </section>
 
       <VelocityMarquee text={d.brand.tagline} />
@@ -112,12 +120,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="mx-auto max-w-[1400px] px-5 py-14 md:px-8 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div><Reveal><Eyebrow>{h.leaders.eyebrow}</Eyebrow></Reveal><Reveal delay={0.06}><h2 className="font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.2]">{h.leaders.title}</h2></Reveal></div>
-            <Reveal><ButtonLink href={L("leadership")} variant="dark">{h.leaders.all}</ButtonLink></Reveal>
+            <Reveal><ButtonLink href={L("about") + "#leadership"} variant="dark">{h.leaders.all}</ButtonLink></Reveal>
           </div>
           <div className="mt-9 grid gap-6 md:grid-cols-2">
             {d.leadership.people.map((p, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <Link href={L("leadership")} data-cursor={d.cta.explore} className="group block bg-ink">
+                <Link href={L("about") + "#leadership"} data-cursor={d.cta.explore} className="group block bg-ink">
                   <div className="relative aspect-[1024/857] overflow-hidden">
                     <Image src={i === 0 ? "/people/ramkumar.png" : "/people/sadanand.png"} alt={p.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition duration-[1200ms] group-hover:scale-[1.03]" />
                   </div>
@@ -151,28 +159,23 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </section>
 
       {/* JOIN */}
-      <section className="relative overflow-hidden bg-ink">
-        <FireCanvas className="absolute inset-x-0 bottom-0 h-[85%] w-full" intensity={1} />
-        <div className="relative mx-auto max-w-[1400px] px-5 pt-24 pb-28 md:px-8 md:pt-32 md:pb-56">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Reveal><Eyebrow light>{h.join.eyebrow}</Eyebrow></Reveal>
-              <Reveal delay={0.06}><h2 className="font-display text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1.2] text-ivory">{h.join.title}</h2></Reveal>
-              <Reveal delay={0.12}><p className="mt-6 max-w-md text-lg text-ivory/70">{h.join.text}</p></Reveal>
+      <section className="relative isolate overflow-hidden bg-ink">
+        <FireCanvas className="absolute inset-x-0 bottom-0 -z-10 h-[55%] w-full md:h-[85%]" intensity={1} />
+        <Image src="/brand/seal.png" alt="" width={900} height={900} sizes="(min-width:1024px) 720px, 120vw" className="pointer-events-none absolute -right-[25%] top-1/2 -z-10 w-[120vw] max-w-none -translate-y-1/2 opacity-[0.07] md:-right-[8%] md:w-[720px]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-transparent to-ink/60" />
+        <div className="relative mx-auto max-w-[1400px] px-5 pt-16 pb-24 md:px-8 md:pt-32 md:pb-48">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <Reveal><Eyebrow light>{d.support.eyebrow}</Eyebrow></Reveal>
+              <Reveal delay={0.06}><h2 className="font-display text-[clamp(2.8rem,7.5vw,6.4rem)] leading-[1.1] text-ivory">{d.support.homeTitle}</h2></Reveal>
+              <Reveal delay={0.12}><p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/70 md:text-xl">{d.support.homeText}</p></Reveal>
+              <Reveal delay={0.18}>
+                <ul className="mt-8 flex flex-wrap gap-2.5">
+                  {d.support.chips.map((c) => <li key={c} className="flex items-center gap-2 rounded-full border border-ivory/20 bg-ivory/5 px-4 py-2 text-sm text-ivory/80 backdrop-blur"><span className="text-saffron">✓</span>{c}</li>)}
+                </ul>
+              </Reveal>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {[{ t: h.join.generalTitle, x: h.join.generalText, fee: site.fees.general, q: "" }, { t: h.join.activeTitle, x: h.join.activeText, fee: site.fees.active, q: "?type=active" }].map((c, i) => (
-                <Reveal key={c.t} delay={0.08 + i * 0.08}>
-                  <Link href={L("join") + c.q} data-cursor={d.cta.join} className="group flex h-full min-h-[300px] flex-col justify-between border border-ivory/15 bg-ink/80 p-8 text-ivory backdrop-blur-md transition-colors hover:border-saffron">
-                    <div><h3 className="font-display text-3xl">{c.t}</h3><p className="mt-3 text-ivory/60">{c.x}</p></div>
-                    <div className="mt-10 flex items-end justify-between border-t hairline pt-6">
-                      <div><p className="text-[11px] uppercase tracking-[0.25em] text-gold">{h.join.fee}</p><p className="font-display text-5xl text-ivory">₹{c.fee}</p></div>
-                      <span className="text-2xl text-saffron transition-transform group-hover:translate-x-1">→</span>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={0.12} className="lg:col-span-5"><HomeJoin d={d.support} lang={lang} /></Reveal>
           </div>
         </div>
       </section>

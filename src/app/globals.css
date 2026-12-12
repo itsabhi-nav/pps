@@ -66,3 +66,30 @@ h1, h2, h3 { text-wrap: balance; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 @keyframes preload-ring { to { stroke-dashoffset: 0; } }
+@keyframes preload-spin { to { transform: rotate(360deg); } }
+@keyframes preload-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes preload-pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes preload-rise { from { opacity: 0; transform: translateY(14px); letter-spacing: .25em; } to { opacity: 1; transform: none; } }
+@keyframes preload-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes preload-glow { from { opacity: .55; transform: translateX(-50%) scale(.92); } to { opacity: 1; transform: translateX(-50%) scale(1.06); } }
+@keyframes idol-run { to { transform: translateX(-50%); } }
+.group:hover > [style*="idol-run"] { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { [style*="idol-run"] { animation: none !important; } }
+@keyframes play-ping { 75%, 100% { transform: scale(1.7); opacity: 0; } }
+
+/* --- performance: CSS-driven motion instead of per-element JS --- */
+@keyframes reveal-in { from { opacity: 0; transform: translateY(var(--y, 18px)); } to { opacity: 1; transform: none; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes progress-grow { to { transform: scaleX(1); } }
+.page-in { animation: page-in .5s cubic-bezier(.22,1,.36,1) both; }
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress-grow linear both; animation-timeline: scroll(root); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .page-in, .scroll-progress { animation: none !important; }
+  .scroll-progress { display: none; }
+}
+html.no-intro [data-intro] { display: none !important; }

@@ -1,17 +1,25 @@
-# PrajaShakti Party Samdarshi — Website (Next.js)
+# Prajashakti Party Samdarshi: Website (Next.js)
 
-Trilingual (हिन्दी / English / मराठी) site. Run: `npm install && npm run dev` → http://localhost:3000 (redirects to /en).
+Trilingual (हिन्दी / English / मराठी) site.
 
-## Site URL
+## Run
+```
+npm install
+npm run dev      # http://localhost:3000 (redirects to /en)
+```
+Production check: `npm run build && npm start`. Needs Node 20+.
 
-Netlify builds automatically use the site's primary URL, including its custom domain once configured. To override it, set `SITE_URL` to the full public origin (for example, `https://example.com`) in your hosting provider's environment settings before building. Other hosting providers must set `SITE_URL`. You can also set it in `.env.local` for local configuration; see `.env.example`. Do not include a path or query string. The URL is used for social sharing, canonical links, the sitemap, robots.txt and the About page. Local development defaults to `http://localhost:3000`. Rebuild after changing the URL or Netlify's primary domain because pages and metadata are generated at build time.
+Set `SITE_URL` to the full public origin before production builds. Netlify uses its primary URL automatically if `SITE_URL` is unset. Local development defaults to `http://localhost:3000`. Rebuild after changing the domain.
 
 ## Where things live
-- `src/i18n/hi.ts` — **master copy** (every string). `en.ts` is the English translation, `mr.ts` a Marathi draft (missing keys fall back to English). Edit a string once → it changes everywhere.
-- `src/lib/site.ts` — phone, email, fees, UPI, social links, Aditya video/Instagram URL.
-- `src/components/` — Hero (SVG torch + embers), AgendaScroller (pinned horizontal scroll), JoinForm, Contribute, etc.
-- `src/app/api/[kind]/route.ts` — join / contact / newsletter submissions → `.data/*.jsonl` (replace with a DB/CMS).
-- `public/brand`, `public/mascot`, `public/people`, `public/gallery` — assets.
+- `src/i18n/hi.ts`: master copy of every string. `en.ts` and `mr.ts` are the translations. Edit a string once and it changes everywhere.
+- `src/lib/site.ts`: phone, email, UPI id, membership fee, donation amounts, WhatsApp chat number, social links.
+- `src/lib/posts.ts`: "Our Views" articles (all 3 languages + photos). Add a post here and its page is generated. Put article photos in `public/blog/<slug>/`.
+- `src/lib/meta.ts` + `public/brand/og.jpg`: social-sharing (Open Graph / Twitter) tags and the default share image.
+- `src/components/`: Hero, AgendaScroller (20-point videos), Support (join / donate flow), StickyJoin, WhatsAppButton, etc.
+- `src/app/api/[kind]/route.ts`: join / contact / newsletter submissions are saved to `.data/*.jsonl`. Replace with a database or Google Sheet before launch.
+- `public/`: brand, agenda videos, gallery, people, idols, photos, blog.
 
-## Open items (need client input)
-See the hand-off notes in the chat; marked `REF`/draft in code comments.
+## Pending
+- Payments are UPI only (no automatic confirmation). Razorpay is not set up yet.
+- Compress the large videos (`public/agenda/*.mp4`, `public/mascot/aditya.mp4`) for faster loading; keep the same file names.

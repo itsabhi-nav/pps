@@ -1,49 +1,57 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
+import { LoaderView } from "./Preloader";
 
-// Page-to-page loader: slim top bar right away, seal overlay only if the page is slow (>350ms).
-export default function NavLoader() {
+const MIN = 450; // keep the veil up at least this long so it reads as a transition, not a flash
+
+// Page-to-page transition: the same frosted veil as the first load, fading in over the old page and
+// fading out on the new one.
+export default function NavLoader({ name }: { name: string }) {
   const path = usePathname();
-  const [bar, setBar] = useState<"idle" | "go" | "done">("idle");
-  const [veil, setVeil] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "pre" | "in" | "out">("idle");
+  const t0 = useRef(0);
   const timers = useRef<number[]>([]);
-  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const raf = useRef(0);
+  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; cancelAnimationFrame(raf.current); };
+
+  const finish = () => {
+    setPhase("out");
+    timers.current.push(window.setTimeout(() => { setPhase("idle"); document.documentElement.classList.remove("lenis-stopped"); }, 650));
+  };
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const u = new URL(a.href, location.href);
       if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
-      clear(); setBar("go");
-      timers.current.push(window.setTimeout(() => setVeil(true), 350));
+      clear();
+      t0.current = performance.now();
+      document.documentElement.classList.add("lenis-stopped");
+      setPhase("pre");
+      raf.current = requestAnimationFrame(() => { raf.current = requestAnimationFrame(() => setPhase("in")); });
+      timers.current.push(window.setTimeout(finish, 8000)); // never leave the veil up if navigation stalls
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // New route rendered: hold the veil for the minimum time, then fade it away.
   useEffect(() => {
-    clear(); setVeil(false);
-    setBar((b) => (b === "go" ? "done" : b));
-    const t = window.setTimeout(() => setBar("idle"), 500);
+    if (phase !== "in" && phase !== "pre") return;
+    const wait = Math.max(0, MIN - (performance.now() - t0.current));
+    const t = window.setTimeout(() => { window.scrollTo(0, 0); finish(); }, wait);
+    timers.current.push(t);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 
-  return (
-    <>
-      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[3px]">
-        <div className="h-full origin-left bg-saffron" style={{
-          transform: bar === "idle" ? "scaleX(0)" : bar === "go" ? "scaleX(0.82)" : "scaleX(1)",
-          opacity: bar === "done" ? 0 : bar === "idle" ? 0 : 1,
-          transition: bar === "go" ? "transform 6s cubic-bezier(.1,.7,.2,1)" : bar === "done" ? "transform .25s ease-out, opacity .4s .2s" : "none",
-        }} />
-      </div>
-      <div aria-hidden className={`pointer-events-none fixed inset-0 z-[80] grid place-items-center bg-ink/70 backdrop-blur-sm transition-opacity duration-300 ${veil ? "opacity-100" : "opacity-0"}`}>
-        <Image src="/brand/seal.png" alt="" width={88} height={88} className="h-20 w-20 animate-pulse rounded-full" />
-      </div>
-    </>
-  );
+  useEffect(() => () => { clear(); document.documentElement.classList.remove("lenis-stopped"); }, []);
+
+  if (phase === "idle") return null;
+  return <LoaderView name={name} open={phase === "pre" || phase === "out"} />;
 }

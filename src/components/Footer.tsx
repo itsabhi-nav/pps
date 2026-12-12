@@ -14,8 +14,8 @@ export default function Footer({ lang, dict }: { lang: Lang; dict: Dict }) {
         </div>
       </Link>
       <div className="relative mx-auto max-w-[1400px] px-5 pt-12 md:px-8 md:pt-20">
-        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-14">
+          <div className="col-span-2 md:col-span-1">
             <Image src="/brand/seal.png" alt={dict.brand.name} width={72} height={72} className="h-[72px] w-[72px]" />
             <p className="font-display mt-6 text-2xl">{dict.brand.name}</p>
             <p className="mt-1 keep-tracking text-sm uppercase tracking-[0.3em] text-saffron">{dict.brand.taglineRoman}</p>
@@ -24,16 +24,16 @@ export default function Footer({ lang, dict }: { lang: Lang; dict: Dict }) {
           <div>
             <h3 className="text-xs uppercase tracking-[0.25em] text-gold">{f.explore}</h3>
             <ul className="mt-5 space-y-2.5 text-sm text-ivory/70">
-              {routes.slice(0, 6).map((r) => <li key={r}><Link className="hover:text-saffron" href={`/${lang}/${r}`}>{dict.nav[r]}</Link></li>)}
+              {routes.slice(0, 3).map((r) => <li key={r}><Link className="hover:text-saffron" href={`/${lang}/${r}`}>{dict.nav[r]}</Link></li>)}
             </ul>
           </div>
           <div>
             <h3 className="text-xs uppercase tracking-[0.25em] text-gold">{f.connect}</h3>
             <ul className="mt-5 space-y-2.5 text-sm text-ivory/70">
-              {routes.slice(6).map((r) => <li key={r}><Link className="hover:text-saffron" href={`/${lang}/${r}`}>{dict.nav[r]}</Link></li>)}
+              {routes.slice(3).map((r) => <li key={r}><Link className="hover:text-saffron" href={`/${lang}/${r}`}>{dict.nav[r]}</Link></li>)}
             </ul>
           </div>
-          <div className="text-sm text-ivory/70">
+          <div className="col-span-2 text-sm text-ivory/70 md:col-span-1">
             <h3 className="text-xs uppercase tracking-[0.25em] text-gold">{dict.contact.title}</h3>
             <p className="mt-5"><a className="hover:text-saffron" href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
             <p className="mt-2 break-all"><a className="hover:text-saffron" href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -41,8 +41,8 @@ export default function Footer({ lang, dict }: { lang: Lang; dict: Dict }) {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-4 border-t border-ivory/10 pt-6 text-xs text-ivory/50 md:flex-row md:items-center md:justify-between">
-          <div><p>© 2026 {dict.brand.name}. {f.rights}</p><p className="mt-1 text-[11px] text-ivory/35">Photos: Sujay25, Abhishek Malhotra, Wikimedia Commons (CC BY-SA 4.0)</p></div>
-          <p className="max-w-md">{f.disclaimerShort}</p>
+          <div><p>© 2026 {dict.brand.name}. {f.rights}</p></div>
+          <p>{f.credit} <a href="https://lokdrishti.in/" target="_blank" rel="noopener" className="font-medium text-ivory/80 underline decoration-saffron/60 underline-offset-4 hover:text-saffron">Lokdrishti</a></p>
           <ul className="flex gap-5">
             {(["privacy", "terms", "disclaimer"] as const).map((k) => <li key={k}><Link className="hover:text-saffron" href={`/${lang}/legal/${k}`}>{f[k]}</Link></li>)}
           </ul>

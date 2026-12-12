@@ -34,14 +34,21 @@ export default function NameMeaning({ panels, foundation, pillars, href }: { pan
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-2.5 md:mt-10 md:gap-3">
-        <span className="mr-1 w-full text-[11px] font-medium uppercase tracking-[0.28em] text-ivory/50 md:mr-3 md:w-auto">{foundation}</span>
-        {pillars.map((x) => (
-          <Link key={x} href={href} className="group inline-flex items-center gap-2 rounded-full border border-ivory/20 px-4 py-2 text-[15px] text-ivory/90 transition-colors duration-300 hover:border-saffron hover:bg-saffron hover:text-white md:px-5 md:py-2.5 md:text-base">
-            <span className="font-display">{x}</span>
-            <span className="text-xs opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100">↗</span>
-          </Link>
-        ))}
+      <div className="mt-12 md:mt-20">
+        <div className="mb-5 flex items-center gap-4 md:mb-7">
+          <span className="font-display text-2xl text-ivory md:text-4xl">{foundation}</span>
+          <span className="h-px flex-1 bg-gradient-to-r from-saffron via-gold/40 to-transparent" />
+        </div>
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
+          {pillars.map((x, i) => (
+            <Link key={x} href={href} className="group relative isolate flex min-h-[130px] items-end justify-between gap-4 overflow-hidden rounded-sm border border-saffron/40 bg-gradient-to-br from-oxblood/70 to-ink p-5 transition-all duration-500 hover:-translate-y-1 hover:border-saffron hover:shadow-[0_18px_50px_-12px_rgba(242,106,27,.55)] md:min-h-[210px] md:p-7">
+              <span className="absolute inset-0 -z-10 translate-y-full bg-saffron transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
+              <span className="font-display pointer-events-none absolute -right-2 -top-4 text-[7rem] leading-none text-ivory/[0.07] transition-colors duration-500 group-hover:text-ink/15 md:text-[9rem]">0{i + 1}</span>
+              <span className="font-display relative text-[1.9rem] leading-[1.15] text-ivory drop-shadow-[0_0_24px_rgba(242,106,27,.5)] transition-colors duration-500 group-hover:text-white md:text-[2.4rem]">{x}</span>
+              <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ivory/40 text-xl text-ivory transition-all duration-500 group-hover:-rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-saffron">→</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -1,7 +1,4 @@
-"use client";
-import { motion, useScroll, useSpring } from "framer-motion";
+// Reading-progress bar driven by the browser's scroll timeline (no JS per scroll frame). Hidden where unsupported.
 export default function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const x = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
-  return <motion.div aria-hidden style={{ scaleX: x }} className="fixed inset-x-0 top-0 z-[90] h-[2px] origin-left bg-saffron" />;
+  return <div aria-hidden className="scroll-progress fixed inset-x-0 top-0 z-[90] h-[2px] origin-left scale-x-0 bg-saffron" />;
 }

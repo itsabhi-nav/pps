@@ -9,7 +9,7 @@ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
 void main(){
-  vec2 uv=gl_FragCoord.xy/r;float asp=r.x/r.y;vec2 p=vec2(uv.x*asp,uv.y);
+  vec2 uv=gl_FragCoord.xy/r;float asp=r.x/r.y;vec2 p=vec2(uv.x*max(asp,2.6),uv.y);
   float tt=t*.30;
   vec2 q=vec2(p.x*2.1,p.y*1.5-tt*1.7);
   float w=fbm(q+vec2(0.,fbm(q*1.35+tt)));
@@ -53,8 +53,12 @@ export default function FireCanvas({ className = "", intensity = 1 }: { classNam
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
       if (!visible) return;
-      mx += (tmx - mx) * 0.04;
-      gl.uniform2f(U.r, cv.width, cv.height); gl.uniform1f(U.t, reduce ? 3 : (now - t0) / 1000); gl.uniform2f(U.m, mx, 0); gl.uniform1f(U.k, intensity);
+      const narrow = cv.clientWidth < 700;
+      // Phones have no pointer, so the tallest flames wander slowly from side to side on their own: the fire
+      // keeps breathing, sometimes leaning left, sometimes right, never frozen on one side.
+      if (narrow) tmx = 0.5 + 0.3 * Math.sin(now * 0.00055) + 0.12 * Math.sin(now * 0.0016 + 1);
+      mx += (tmx - mx) * (narrow ? 0.03 : 0.04);
+      gl.uniform2f(U.r, cv.width, cv.height); gl.uniform1f(U.t, reduce ? 3 : (now - t0) / 1000); gl.uniform2f(U.m, mx, 0); gl.uniform1f(U.k, narrow ? intensity * 0.84 * (0.94 + 0.06 * Math.sin(now * 0.004)) : intensity);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (reduce) cancelAnimationFrame(raf);
     };

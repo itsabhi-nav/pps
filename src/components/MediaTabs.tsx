@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Gallery from "./Gallery";
+import TabBar from "./TabBar";
 
 type Asset = { title: string; desc: string; href: string; preview: string; file: string };
 export default function MediaTabs({ tabs, images, assets, video, videoTitle, docsSoon, usage, download }: {
@@ -11,12 +12,8 @@ export default function MediaTabs({ tabs, images, assets, video, videoTitle, doc
   const keys = ["photos", "videos", "brand", "docs"] as const;
   const [t, setT] = useState<(typeof keys)[number]>("photos");
   return (
-    <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-24">
-      <div role="tablist" className="mb-8 flex flex-wrap gap-2.5">
-        {keys.map((k) => (
-          <button key={k} role="tab" aria-selected={t === k} onClick={() => setT(k)} className={`rounded-sm border px-6 py-2.5 text-sm transition ${t === k ? "border-saffron bg-saffron text-white" : "border-ink/15 hover:border-saffron/60"}`}>{tabs[k]}</button>
-        ))}
-      </div>
+    <div className="mx-auto max-w-[1400px] px-5 py-6 md:px-8 md:py-12">
+      <TabBar className="mb-7 md:mb-9" value={t} onChange={(k) => setT(k as (typeof keys)[number])} items={keys.map((k) => ({ key: k, label: tabs[k] }))} />
       {t === "photos" && <Gallery images={images} />}
       {t === "videos" && (
         <div className="grid gap-8 md:grid-cols-[320px_1fr]">

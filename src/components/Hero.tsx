@@ -8,7 +8,7 @@ import FireCanvas from "./FireCanvas";
 import Magnetic from "./Magnetic";
 import { useReady } from "@/lib/ready";
 import type { Dict } from "@/i18n";
-import { site, type Lang } from "@/lib/site";
+import type { Lang } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -29,9 +29,11 @@ export default function Hero({ lang, d }: { lang: Lang; d: Dict }) {
     <section ref={ref} className="relative overflow-hidden bg-ink"
       onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}>
       <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_80%_40%,rgba(242,106,27,.14),transparent_70%)]" />
-      <FireCanvas className="absolute inset-x-0 bottom-0 h-[72%] w-full opacity-90" />
+      <FireCanvas className="absolute inset-x-0 bottom-0 h-[74%] w-full md:h-[72%]" intensity={1.2} />
+      {/* phones: warm ember glow rising from the bottom so the flames read as light, not just shapes */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-[radial-gradient(90%_100%_at_50%_100%,rgba(242,106,27,.26),rgba(199,80,15,.1)_55%,transparent_80%)] md:hidden" />
 
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-5 pt-28 pb-14 md:px-8 md:pt-40 md:pb-20 lg:min-h-[calc(100svh-210px)] lg:grid-cols-12 lg:pb-16">
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-5 pt-28 pb-24 md:px-8 md:pt-40 md:pb-20 lg:min-h-[calc(100svh-210px)] lg:grid-cols-12 lg:pb-16">
         <motion.div style={{ y: textY }} className="lg:col-span-7">
           <motion.p {...fade(0.1, 0)} className="mb-5 text-[11.5px] font-medium tracking-[0.04em] text-gold md:mb-7 md:text-[11px] md:uppercase md:tracking-[0.26em]">{h.eyebrow}</motion.p>
           <h1 className="font-display">
@@ -46,7 +48,7 @@ export default function Hero({ lang, d }: { lang: Lang; d: Dict }) {
           </motion.div>
         </motion.div>
 
-        <motion.div style={{ y: medY, scale: medScale }} className="relative mx-auto w-full max-w-[210px] sm:max-w-[390px] lg:col-span-5 lg:max-w-[470px]">
+        <motion.div style={{ y: medY, scale: medScale }} className="relative mx-auto w-full max-w-[250px] sm:max-w-[390px] lg:col-span-5 lg:max-w-[470px]">
           <motion.div style={{ x: px, y: py }} initial={{ opacity: 0, scale: 0.9, rotate: -12 }} animate={ready ? { opacity: 1, scale: 1, rotate: 0 } : {}} transition={{ duration: 1.6, ease }} className="relative aspect-square">
             <div className="absolute inset-[-12%] rounded-full bg-[radial-gradient(closest-side,rgba(242,106,27,.3),transparent)]" />
             <Image src="/brand/seal.png" alt={d.brand.name} fill priority sizes="(min-width:1024px) 470px, 90vw" className="object-contain drop-shadow-[0_24px_60px_rgba(0,0,0,.6)]" />
@@ -59,7 +61,6 @@ export default function Hero({ lang, d }: { lang: Lang; d: Dict }) {
           <div className="grid grid-cols-2 md:grid-cols-4">
             {d.home.stats.map((s, i) => <Stat key={s.l} n={s.n} label={s.l} i={i} />)}
           </div>
-          <p className="border-t hairline py-4 text-[11px] text-ivory/50">{d.about.info.reg}: {site.registrationNo}</p>
         </div>
       </div>
     </section>

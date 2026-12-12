@@ -1,32 +1,34 @@
 import type { Dict } from "./hi";
 export const en: Dict = {
   meta: {
-    title: "PrajaShakti Party Samdarshi | Official Website",
-    description: "Official website of PrajaShakti Party Samdarshi, ideology, the 20-point Vasudhaiva Kutumbakam agenda, leadership, initiatives, news and membership.",
+    title: "Prajashakti Party Samdarshi | Official Website",
+    description: "Official website of Prajashakti Party Samdarshi, ideology, the 20-point Vasudhaiva Kutumbakam agenda, leadership, initiatives, news and membership.",
   },
-  brand: { name: "PrajaShakti Party Samdarshi", short: "PPS", tagline: "Hindutva ka Buland Aawaz", taglineRoman: "Hindutva ka Buland Aawaz" },
+  brand: { name: "Prajashakti Party Samdarshi", short: "PPS", tagline: "Hindutva ka Buland Aawaz", taglineRoman: "Hindutva ka Buland Aawaz" },
   nav: {
     home: "Home", about: "About", ideology: "Ideology", agenda: "20-Point Agenda", leadership: "Leadership", organisation: "Organisation",
-    initiatives: "Initiatives", news: "News", articles: "Our Views", media: "Media", join: "Join Us", contribute: "Contribute", contact: "Contact",
+    initiatives: "Initiatives", views: "Our Views", media: "Gallery & Media", join: "Join & Support", contribute: "Support", contact: "Contact",
+    chat: "Chat on WhatsApp", chatText: "Namaste! I visited the Prajashakti Party Samdarshi website and would like to know more.",
     menu: "Menu", close: "Close", language: "Language", more: "More",
   },
   cta: {
-    join: "Join the Party", agenda: "Explore the 20-Point Agenda", donate: "Contribute", learnMore: "Learn more", readMore: "Read more",
+    join: "Join & Support", agenda: "Explore the 20-Point Agenda", donate: "Support", learnMore: "Learn more", readMore: "Read more",
     viewAll: "View all", submit: "Submit", next: "Next", back: "Back", send: "Send message", subscribe: "Subscribe", download: "Download", print: "Print / PDF", explore: "Explore",
   },
   home: {
     hero: {
       eyebrow: "Registered with the Election Commission of India • 2013",
-      line1: "PrajaShakti",
+      line1: "Prajashakti",
       line2: "Party Samdarshi",
-      sub: "The torch of people's power and the resolve of equal vision. Ideology, policy, leadership and public service, in one place.",
+      sub: "The torch of Sanatan wisdom, people's power and the resolve of equal vision. Ideology, policy, leadership and public service, in one place.",
       scroll: "Scroll",
     },
     idolsLabel: "Our idols",
-    manifesto: "To make the people mightier than the ruler, and to give everyone equal opportunity and dignity without distinction of caste, religion or community, this is the resolve of PrajaShakti Party Samdarshi.",
+    manifesto: "To make the people mightier than the ruler, and to give everyone equal opportunity and dignity without distinction of caste, religion or community, this is the resolve of Prajashakti Party Samdarshi.",
     stats: [
       { n: 20, l: "Point agenda" }, { n: 2013, l: "Registered with the Election Commission" }, { n: 10, l: "Guiding icons" }, { n: 3, l: "Languages" },
     ],
+    gallery: { eyebrow: "Gallery", title: "Moments from the field", tap: "Tap any photo to view it large", cta: "View all photos & videos" },
     ground: { eyebrow: "On the ground", title: "Among the people, with the people", text: "Satyagraha, sit-ins and public outreach, glimpses of the party's activity.", all: "Full gallery" },
     idols: [
       "Chhatrapati Shivaji Maharaj", "Maharana Pratap", "Veer Savarkar", "Subhas Chandra Bose", "Rani Chennamma",
@@ -35,8 +37,8 @@ export const en: Dict = {
     meaning: {
       eyebrow: "A resolve in the name",
       title: "Two words, one vision",
-      prajaTitle: "PrajaShakti",
-      prajaText: "To make the people more powerful than the ruler, putting public interest first and strengthening the system.",
+      prajaTitle: "Prajashakti",
+      prajaText: "The collective conscience of the people deciding which side power stands on. Prajashakti means the people's awakened will is the final authority over those who rule.",
       samTitle: "Samdarshi",
       samText: "To see everyone with equal vision, equal opportunity and dignity in place of discrimination.",
       foundation: "Ideological foundation",
@@ -66,13 +68,13 @@ export const en: Dict = {
       eyebrow: "Vasudhaiva Kutumbakam Agenda",
       title: "20 points. One Bharat.",
       sub: "Governance, education, culture, housing, employment, law and environment, the party's policy positions, point by point.",
-      hint: "Scroll", all: "Read the full agenda",
+      hint: "Scroll", watch: "Watch", watchSound: "Watch with sound", close: "Close", point: "Point", all: "Read the full agenda",
     },
     symbols: {
       eyebrow: "Symbols",
       title: "The torch and the fruit basket",
       torchTitle: "The torch, our emblem",
-      torchText: "Two hands, one torch, the flame of awareness lit by people's power. This is the party's logo and identity.",
+      torchText: "Two hands, one torch: the flame of Sanatan lit by our ancestors, guiding the people. This is the party's logo and identity.",
       basketTitle: "Fruit basket, election symbol",
       basketText: "The election symbol allotted by the Election Commission of India; the party reads it as a sign of labour, effort and productivity.",
     },
@@ -80,7 +82,7 @@ export const en: Dict = {
     join: {
       eyebrow: "Join today",
       title: "This torch needs your hands",
-      text: "Become a member, take an active role, or contribute, every hand makes the flame burn higher.",
+      text: "Become a member, take an active role, or support the cause, every hand makes the flame burn higher.",
       generalTitle: "General Member", generalText: "Become part of the party family.",
       activeTitle: "Active Member", activeText: "Active participation in campaigns, organisation and public service.",
       fee: "Fee", free: "Membership application",
@@ -91,8 +93,8 @@ export const en: Dict = {
     lead: "A political organisation founded to give power to the people and equal vision to society.",
     story: [
       "In 2012, Shri Ramkumar Mishra and several nationalists began the party's political activity.",
-      "In January 2013 it was registered with the Election Commission of India, Delhi, as “PrajaShakti Party (Samdarshi)”.",
-      "The party describes itself as a people's organisation sustained by small contributions from the poor, farmers and workers.",
+      "In January 2013 it was registered with the Election Commission of India, Delhi, as “Prajashakti Party (Samdarshi)”.",
+      "The party describes itself as an organisation built on the feeling and collective strength of people on the ground: farmers, workers, and everyone who believes national pride and nationalism stand above today's politics, and that Sanatan Sanskriti is the way ahead for Bharat to become Vishwaguru.",
     ],
     infoTitle: "Party information",
     info: { name: "Party name", short: "Short name", tagline: "Tagline", reg: "Registration no.", site: "Website", hq: "Registered address" },
@@ -109,7 +111,7 @@ export const en: Dict = {
     messageTitle: "Message from the National President",
     messageDraft: "Draft, pending approval",
     message: [
-      "Dear countrymen, our dream is a prosperous Bharat where there is no discrimination on the basis of caste, language or region, where industry and agriculture advance together, the cow is honoured and corruption is ended.",
+      "Dear Bharatvasiyon, our dream is a prosperous Bharat where there is no discrimination on the basis of caste, language or region, where industry and agriculture advance together, the cow is honoured and corruption is ended.",
       "We want modern facilities to reach every village, one uniform world-class education across the country, and free schooling up to Class 10. Our ultimate resolve is a democratic Hindu Rashtra and Ramrajya.",
       "This journey is not one person's, it is yours. Come, let us hold this torch together.",
     ],
@@ -217,7 +219,7 @@ export const en: Dict = {
   initiatives: {
     title: "Initiatives",
     lead: "The problem, the proposed solution and the expected outcome, across four areas.",
-    problem: "The problem", proposals: "The party's proposed initiatives", outcome: "Expected outcome",
+    pick: "Choose an area", problem: "The problem", proposals: "The party's proposed initiatives", outcome: "Expected outcome",
     items: [
       {
         k: "agri", t: "Agriculture & Rural Development",
@@ -245,15 +247,17 @@ export const en: Dict = {
       },
     ],
   },
-  news: {
-    title: "News & Updates", lead: "Official announcements, events, press releases and organisational activity.",
-    categories: ["Party News", "Organisational Updates", "Events", "Press Releases", "Announcements", "Public Activities"],
-    empty: "The first story is coming soon.", emptyText: "Official announcements will be published here. Subscribe to the newsletter to receive updates directly.",
-  },
-  articles: {
-    title: "Our Views", lead: "Articles and commentary on governance, education, culture and the economy.",
-    categories: ["Governance", "Education", "Culture", "Economy", "Social Issues", "Public Infrastructure", "Policy & Law"],
-    empty: "The first article will be published soon.", emptyText: "Read the party's viewpoints, analysis and policy articles here.",
+  views: {
+    eyebrow: "Our Views",
+    title: "Ideas for a stronger Bharat",
+    lead: "The party's articles and commentary on governance, education, culture and society, in plain language.",
+    all: "All", featured: "Featured", latest: "Latest articles", read: "Read article", minRead: "{n} min read",
+    cats: { governance: "Governance", education: "Education", society: "Society", culture: "Culture" },
+    empty: "No articles in this category yet.",
+    back: "All articles", share: "Share", shareText: "Read this from Prajashakti Party Samdarshi:", copyLink: "Copy link", linkCopied: "Link copied", whatsapp: "Share on WhatsApp",
+    more: "Keep reading", by: "Prajashakti Party Samdarshi",
+    ctaTitle: "Agree with these ideas? Stand with us.", ctaText: "Join free, become a member or support the cause, and help turn these views into action.",
+    subscribeTitle: "Get new articles in your inbox",
   },
   newsletter: {
     title: "Monthly newsletter", text: "The party's official announcements and publications, once a month, straight to your inbox.",
@@ -288,6 +292,35 @@ export const en: Dict = {
     ok: "Thank you! Your application has been received.", okText: "Your information will be processed according to the party's membership procedure. You will be contacted soon.", ref: "Application no.",
     required: "This field is required",
   },
+  support: {
+    eyebrow: "Stand with us",
+    homeTitle: "Be a part of the change", homeText: "Join the movement in under a minute. Tell us who you are, then choose how you want to stand with us.",
+    chips: ["Free to join", "Takes under a minute", "Your details stay private"],
+    formTitle: "Start here", formName: "Your name", formPhone: "Mobile number", formCta: "Join & Support", formNote: "No payment needed to begin.",
+    title: "Be a part of Prajashakti",
+    lead: "Join free, become a supporter member, or back the movement with any amount you choose. Every hand keeps the flame burning higher.",
+    plans: {
+      free: { name: "Free Member", price: "Free", text: "Join the party family at no cost. Get updates and invitations to events near you.", cta: "Join free" },
+      member: { name: "Supporter Member", price: "₹50", text: "Back the party's work with a ₹50 membership, a small share that shows you are truly with us.", cta: "Become a member" },
+      donate: { name: "Support with any amount", price: "₹100 +", text: "Give what you can. Your support funds outreach, campaigns and public service.", cta: "Support" },
+    },
+    steps: ["Your details", "Choose support", "Complete"],
+    f: { name: "Full name", phone: "Mobile number", email: "Email", optional: "optional", address: "Address", addressHint: "Village / city, district, state" },
+    chosen: "You chose", change: "Change",
+    detailsTitle: "Tell us who you are", detailsText: "Just four quick details, nothing more.",
+    chooseTitle: "How would you like to stand with us?",
+    amountTitle: "Choose your support", custom: "Other amount", min: "Minimum ₹{min}", enter: "Enter amount",
+    continue: "Continue", back: "Back", confirm: "Confirm", payNow: "Pay ₹{amt}", saving: "Please wait…",
+    required: "This field is required", badPhone: "Enter a valid 10-digit mobile number", badEmail: "Enter a valid email",
+    payTitle: "Complete your ₹{amt}", payText: "Open your UPI app with ₹{amt} already filled in, or scan the QR and enter ₹{amt}.",
+    openApp: "Open in UPI app", scan: "Scan with any UPI app", upiId: "UPI ID", copy: "Copy", copied: "Copied",
+    afterPay: "After paying, send the payment screenshot with your reference number on WhatsApp, so we can confirm and send your receipt.",
+    sendShot: "Send screenshot on WhatsApp", razorpaySoon: "Card / net-banking (Razorpay) is coming soon.",
+    legal: "Please contribute only through the party's official payment channels. Political contributions are legally permitted in India; verify any tax-related benefit yourself.",
+    freeDoneTitle: "Welcome to the family!", freeDoneText: "You are now a Free Member. We will reach out on your mobile number soon.",
+    paidDoneTitle: "Thank you for standing with us", ref: "Your reference number", home: "Back to home",
+    error: "Something went wrong. Please try again.",
+  },
   contribute: {
     title: "Contribute", lead: "The party's greatest strength is the people's support, start with as little as ₹10.",
     amount: "Contribution amount", custom: "Other amount", upiTitle: "Contribute via UPI", scan: "Scan the QR or open your app", openApp: "Open in UPI app", upiId: "UPI ID", copy: "Copy", copied: "Copied",
@@ -297,7 +330,7 @@ export const en: Dict = {
   },
   contact: {
     title: "Contact Us", lead: "Suggestions, grievances, questions or a wish to join the organisation, tell us.",
-    call: "Phone", mail: "Email", offices: "Offices",
+    call: "Phone", mail: "Email", offices: "Offices", directions: "Get directions", whatsapp: "WhatsApp", write: "Write to us", reach: "Reach us directly",
     officeNames: { hq: "National Headquarters", wb: "West Bengal Office", mumbai: "Mumbai Office" },
     officeAddr: {
       hq: "40, Shri Ram Sadan, Maholi Tiraha, Hargaon, Kesarua, Sitapur–Lakhimpur Road, Sitapur Tehsil & District, Uttar Pradesh – 261121",
@@ -312,12 +345,12 @@ export const en: Dict = {
     blurb: "Social justice, economic equality and opportunity for all, towards a stronger Bharat.",
     explore: "Explore", connect: "Connect", legal: "Policies", rights: "All rights reserved.",
     privacy: "Privacy Policy", terms: "Terms & Conditions", disclaimer: "Disclaimer",
-    disclaimerShort: "Policy proposals published on this website are the party's stated positions.",
+    credit: "Designed and Developed by",
   },
   legal: {
     privacy: { title: "Privacy Policy", body: ["We collect information you provide through membership, contact and newsletter forms.", "It is used only for the membership process, communication and party activities, and is not sold to third parties without consent.", "The website may use analytics and cookies. Payment details are processed by the payment provider.", "Contact us to view, correct or delete your information."] },
     terms: { title: "Terms & Conditions", body: ["By using this website you agree to these terms.", "Website content belongs to the party; unauthorised commercial use is prohibited.", "Acceptance of a membership application is subject to the party's review."] },
-    disclaimer: { title: "Disclaimer", body: ["Content on this website represents the official information, policies and statements of PrajaShakti Party Samdarshi.", "Policy proposals are presented as the party's stated positions and are not legal advice."] },
+    disclaimer: { title: "Disclaimer", body: ["Content on this website represents the official information, policies and statements of Prajashakti Party Samdarshi.", "Policy proposals are presented as the party's stated positions and are not legal advice."] },
   },
   notFound: { title: "Page not found", text: "What you're looking for isn't available.", home: "Back to home" },
 };
