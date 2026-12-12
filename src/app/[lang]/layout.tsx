@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDict } from "@/i18n";
 import { isLang, langs, site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
 import { OG_IMAGE } from "@/lib/meta";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) return {};
   const d = getDict(lang);
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(site.domain),
     applicationName: d.brand.name,
     title: { default: d.meta.title, template: `%s | ${d.brand.name}` },
     description: d.meta.description,
@@ -57,8 +56,8 @@ export default async function RootLayout({ children, params }: { children: React
         {/* hide the first-visit intro before first paint on repeat visits in the same session */}
         <script dangerouslySetInnerHTML={{ __html: 'try{if(sessionStorage.getItem("pps-seen")==="1")document.documentElement.classList.add("no-intro")}catch(e){}' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org", "@type": "Organization", name: dict.brand.name, alternateName: "PPS", url: siteUrl,
-          logo: `${siteUrl}/brand/seal.png`, image: `${siteUrl}${OG_IMAGE}`, email: site.email, telephone: site.phone,
+          "@context": "https://schema.org", "@type": "Organization", name: dict.brand.name, alternateName: "PPS", url: site.domain,
+          logo: `${site.domain}/brand/seal.png`, image: `${site.domain}${OG_IMAGE}`, email: site.email, telephone: site.phone,
           description: dict.meta.description, sameAs: Object.values(site.social).filter((u) => u && !u.includes("wa.me")),
         }) }} />
       </head>

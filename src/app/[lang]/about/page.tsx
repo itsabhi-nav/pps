@@ -5,7 +5,6 @@ import { Eyebrow } from "@/components/ui";
 import { load } from "@/lib/page";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
-import { siteUrl } from "@/lib/site-url";
 import SectionNav from "@/components/SectionNav";
 import LeadershipSection from "@/sections/LeadershipSection";
 import OrganisationSection from "@/sections/OrganisationSection";
@@ -20,7 +19,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
   const a = d.about;
   const rows: [string, string][] = [
     [a.info.name, d.brand.name], [a.info.short, d.brand.short], [a.info.tagline, d.brand.tagline],
-    [a.info.reg, site.registrationNo], [a.info.site, new URL(siteUrl).host], [a.info.hq, d.contact.officeAddr.hq],
+    [a.info.reg, site.registrationNo], [a.info.site, "ppsbharat.com"], [a.info.hq, d.contact.officeAddr.hq],
   ];
   return (
     <>

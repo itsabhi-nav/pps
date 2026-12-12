@@ -26,7 +26,7 @@ export default async function Views({ params }: { params: Promise<{ lang: string
           <Reveal>
             <div className="rounded-md bg-ink p-6 text-ivory md:p-12">
               <p className="mb-3 text-[11px] uppercase tracking-[0.3em] text-gold">{d.views.subscribeTitle}</p>
-              <div className="max-w-xl"><Newsletter d={d.newsletter} error={d.support.error} /></div>
+              <div className="max-w-xl"><Newsletter d={d.newsletter} /></div>
             </div>
           </Reveal>
         </div>

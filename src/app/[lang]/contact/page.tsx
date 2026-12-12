@@ -56,7 +56,7 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
             <div className="relative overflow-hidden rounded-sm bg-ink p-5 text-ivory md:p-10">
               <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(242,106,27,.22),transparent)]" />
               <p className="relative flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em] text-gold"><span className="h-px w-6 bg-saffron" />{c.write}</p>
-              <div className="relative mt-5 md:mt-7"><ContactForm d={c} send={d.cta.send} error={d.support.error} /></div>
+              <div className="relative mt-5 md:mt-7"><ContactForm d={c} send={d.cta.send} /></div>
             </div>
           </Reveal>
 

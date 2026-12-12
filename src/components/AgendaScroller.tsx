@@ -9,7 +9,10 @@ const vsrc = (i: number) => `/agenda/v${(i % VIDEOS) + 1}.mp4`;
 
 type Item = { t: string; d: string };
 
-// Start clips when the cards mount so they are already playing when visitors reach the agenda.
+// All clips run on one shared clock that starts when the page loads, each with its own offset. A card that
+// comes into range (about two screens away) fetches its file, jumps to "where it would be by now" and plays,
+// so when you scroll to it the clip is already mid-way, never restarting from 0:00. Cards far from view pause
+// to spare the device, and re-sync the moment they are near again.
 const T0 = Date.now();
 const clock = (v: HTMLVideoElement, offset: number) => {
   if (!v.duration || !isFinite(v.duration)) return;
@@ -19,31 +22,29 @@ const clock = (v: HTMLVideoElement, offset: number) => {
 function CardVideo({ src, paused, halt = false, muted = true, active = false, onLeave, offset = 0 }: { src: string; paused: boolean; halt?: boolean; muted?: boolean; active?: boolean; onLeave?: () => void; offset?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);   // within ~2 screens: keep it playing
+  const [loaded, setLoaded] = useState(false); // has ever been near: file attached
   const [ready, setReady] = useState(false);
   const [on, setOn] = useState(false);       // actually on screen
   useEffect(() => {
     const el = box.current; if (!el) return;
+    const far = new IntersectionObserver(([e]) => { setNear(e.isIntersecting); if (e.isIntersecting) setLoaded(true); }, { rootMargin: "0px 1400px 0px 1400px" });
     const vis = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.25 });
-    vis.observe(el);
-    return () => { vis.disconnect(); };
+    far.observe(el); vis.observe(el);
+    return () => { far.disconnect(); vis.disconnect(); };
   }, []);
   // coming into range (or metadata arriving): jump to the shared-clock position
-  useEffect(() => { const v = vid.current; if (v && ready) clock(v, offset); }, [ready, offset]);
+  useEffect(() => { const v = vid.current; if (v && near && ready) clock(v, offset); }, [near, ready, offset]);
   useEffect(() => {
     const v = vid.current; if (!v || !ready) return;
-    if (!paused && !halt) v.play().catch(() => {}); else v.pause();
-  }, [ready, paused, halt]);
-  // Some mobile browsers suspend off-screen autoplay; retry when the card enters view.
-  useEffect(() => {
-    const v = vid.current;
-    if (on && v && !paused && !halt) v.play().catch(() => {});
-  }, [on, paused, halt]);
-  useEffect(() => { const v = vid.current; if (v) v.muted = muted; }, [muted]);
+    if (near && !paused && !halt) v.play().catch(() => {}); else v.pause();
+  }, [near, ready, paused, halt]);
+  useEffect(() => { const v = vid.current; if (v) v.muted = muted; }, [muted, loaded]);
   // a card that is playing with sound stops when it is swiped off screen
-  useEffect(() => { if (active && !on) onLeave?.(); }, [active, on, onLeave]);
+  useEffect(() => { if (active && !on && near) onLeave?.(); }, [active, on, near, onLeave]);
   return (
     <div ref={box} className="absolute inset-0">
-      <video ref={vid} src={src} muted autoPlay loop playsInline preload="auto" onLoadedMetadata={() => setReady(true)} className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
+      {loaded && <video ref={vid} src={src} muted loop playsInline preload="auto" onLoadedMetadata={() => setReady(true)} className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />}
     </div>
   );
 }

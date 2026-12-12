@@ -13,7 +13,7 @@ const config: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/", destination: "/en", permanent: false },
+      { source: "/", destination: "/hi", permanent: false },
       // pages that were merged keep working
       { source: "/:lang/leadership", destination: "/:lang/about#leadership", permanent: true },
       { source: "/:lang/organisation", destination: "/:lang/about#organisation", permanent: true },
